@@ -24,3 +24,12 @@ check: vet test
 
 clean:
 	rm -rf $(BIN_DIR)
+
+.PHONY: coverage race
+
+coverage:
+	go test -coverprofile=coverage.out ./...
+	go tool cover -func=coverage.out
+
+race:
+	go test -race ./...
