@@ -20,6 +20,7 @@ regressions, and make informed release decisions.`,
 	}
 
 	cmd.AddCommand(newValidateCommand())
+	cmd.AddCommand(newCheckCommand())
 
 	return cmd
 }
