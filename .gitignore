@@ -1,0 +1,25 @@
+# Build artifacts
+/bin/
+/dist/
+
+# Go testing
+*.test
+*.out
+coverage.html
+coverage.txt
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Runtime artifacts
+/.idv/
+/reports/
