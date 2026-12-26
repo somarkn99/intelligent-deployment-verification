@@ -1,0 +1,28 @@
+version: 1
+
+project:
+  name: example-api
+  environment: production
+
+checks:
+  http:
+    - name: api-health
+      url: https://api.example.com/health
+      method: GET
+      expected_status: 200
+      timeout: 5s
+
+    - name: frontend
+      url: https://example.com
+      method: GET
+      expected_status: 200
+      timeout: 10s
+
+verification:
+  samples: 10
+  interval: 3s
+  warmup: 15s
+
+thresholds:
+  response_time_increase_percent: 30
+  error_rate_increase_pp: 2
