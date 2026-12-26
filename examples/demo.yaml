@@ -1,0 +1,40 @@
+version: 1
+
+project:
+  name: idv-demo
+  environment: testing
+
+checks:
+  http:
+    - name: example-website
+      url: https://example.com
+      method: GET
+      expected_status: 200
+      timeout: 10s
+
+    - name: healthy-api
+      url: https://httpbin.org/status/200
+      method: GET
+      expected_status: 200
+      timeout: 10s
+
+    - name: unavailable-api
+      url: https://httpbin.org/status/503
+      method: GET
+      expected_status: 200
+      timeout: 10s
+
+    - name: missing-resource
+      url: https://httpbin.org/status/404
+      method: GET
+      expected_status: 200
+      timeout: 10s
+
+verification:
+  samples: 10
+  interval: 3s
+  warmup: 15s
+
+thresholds:
+  response_time_increase_percent: 30
+  error_rate_increase_pp: 2
